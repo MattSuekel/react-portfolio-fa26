@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useFetcher, useLoaderData } from 'react-router-dom';
 
+import { site } from '../content/site';
 import { getAuthToken } from '../utils/auth-utils';
 
 const FIREBASE_DB_URL = 'https://react-db-2fda0-default-rtdb.firebaseio.com';
@@ -129,6 +130,37 @@ export default function ManageProjects() {
                 defaultValue={editingProject?.type || ''}
                 required
                 placeholder="personal"
+                className="h-10 w-full border-b border-border bg-transparent px-0 text-sm text-foreground transition-colors placeholder:text-muted/50 focus:border-foreground focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="linkUrl" className="block text-sm text-muted">
+                Link URL *opt
+              </label>
+              <input
+                id="linkUrl"
+                name="linkUrl"
+                type="url"
+                pattern="https?://.+"
+                defaultValue={editingProject?.linkUrl || ''}
+                placeholder="https://example.com"
+                className="h-10 w-full border-b border-border bg-transparent px-0 text-sm text-foreground transition-colors placeholder:text-muted/50 focus:border-foreground focus:outline-none"
+              />
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="linkText" className="block text-sm text-muted">
+                Link text *opt
+              </label>
+              <input
+                id="linkText"
+                name="linkText"
+                type="text"
+                defaultValue={editingProject?.linkText || ''}
+                placeholder={site.project.defaultLinkText}
                 className="h-10 w-full border-b border-border bg-transparent px-0 text-sm text-foreground transition-colors placeholder:text-muted/50 focus:border-foreground focus:outline-none"
               />
             </div>
@@ -321,6 +353,18 @@ export async function action({ request }) {
       return { ok: true, message: 'project deleted.', operation: 'delete' };
     }
 
+    const linkUrl = data.get('linkUrl')?.trim() || '';
+    if (linkUrl) {
+      try {
+        const url = new URL(linkUrl);
+        if (url.protocol !== 'http:' && url.protocol !== 'https:') {
+          return { message: 'Use an http:// or https:// link.' };
+        }
+      } catch {
+        return { message: 'Please enter a valid link URL.' };
+      }
+    }
+
     const projectData = {
       title: data.get('title'),
       description: data.get('description'),
@@ -328,6 +372,8 @@ export async function action({ request }) {
       year: data.get('year'),
       image: data.get('image'),
       type: data.get('type'),
+      linkUrl,
+      linkText: data.get('linkText')?.trim() || '',
       home: data.get('home') === 'on',
       gallery: (data.get('gallery') || '')
         .split('\n')

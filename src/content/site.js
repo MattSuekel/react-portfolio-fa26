@@ -35,6 +35,8 @@ export const site = {
   project: {
     yearLabel: 'Year',
     typeLabel: 'Type',
+    linkLabel: 'Link',
+    defaultLinkText: 'live site',
     aboutHeading: 'About the project',
     galleryHeading: 'Gallery',
     imageLabel: 'image',

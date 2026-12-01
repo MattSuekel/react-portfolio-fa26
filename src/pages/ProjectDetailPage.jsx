@@ -19,7 +19,7 @@ export default function ProjectDetailPage() {
             </p>
           </div>
 
-          <dl className="flex shrink-0 gap-8 font-sans text-sm">
+          <dl className="flex shrink-0 flex-wrap gap-8 font-sans text-sm">
             <div className="space-y-1">
               <dt className="text-xs text-muted">{site.project.yearLabel}</dt>
               <dd className="font-medium text-foreground">{project.year}</dd>
@@ -29,6 +29,22 @@ export default function ProjectDetailPage() {
               <dt className="text-xs text-muted">{site.project.typeLabel}</dt>
               <dd className="font-medium text-foreground">{project.type}</dd>
             </div>
+
+            {project.linkUrl && (
+              <div className="max-w-48 space-y-1">
+                <dt className="text-xs text-muted">{site.project.linkLabel}</dt>
+                <dd className="font-medium wrap-break-word text-foreground">
+                  <a
+                    href={project.linkUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-4"
+                  >
+                    {project.linkText || site.project.defaultLinkText}
+                  </a>
+                </dd>
+              </div>
+            )}
           </dl>
         </div>
       </div>

@@ -21,3 +21,4 @@ todo:
 - [] future, optimize images
 - [x] move content to single file
 - [x] add favicon and page titles
+- [x] add live link to project detail
