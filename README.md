@@ -9,7 +9,7 @@ todo:
 - [x] edit project
 
 - [x] add contact page
-- [] finish short bio
+- [x] finish short bio
 - [x] add more projects
 - [x] add project detail page
 - [x] add gallery to project detail
@@ -19,3 +19,5 @@ todo:
 - [] future, notes / blog
 - [] future, extended in depth bio
 - [] future, optimize images
+- [x] move content to single file
+- [x] add favicon and page titles

@@ -1,5 +1,7 @@
 import { Form, useActionData, useNavigation } from 'react-router-dom';
 
+import { site } from '../content/site';
+
 function ContactPage() {
   const data = useActionData();
   const navigation = useNavigation();
@@ -9,7 +11,7 @@ function ContactPage() {
     <div className="mx-auto max-w-lg space-y-6 py-12">
       <div className="space-y-4 pb-6">
         <h1 className="text-3xl font-semibold text-foreground sm:text-4xl">
-          Contact
+          {site.contact.heading}
         </h1>
       </div>
 
@@ -26,7 +28,7 @@ function ContactPage() {
         <Form method="post" className="flex flex-col gap-5 font-sans">
           <div className="flex flex-col gap-1.5">
             <label htmlFor="name" className="block text-sm text-muted">
-              Name
+              {site.contact.nameLabel}
             </label>
             <input
               id="name"
@@ -40,7 +42,7 @@ function ContactPage() {
 
           <div className="flex flex-col gap-1.5">
             <label htmlFor="email" className="block text-sm text-muted">
-              Email
+              {site.contact.emailLabel}
             </label>
             <input
               id="email"
@@ -54,7 +56,7 @@ function ContactPage() {
 
           <div className="flex flex-col gap-1.5">
             <label htmlFor="message" className="block text-sm text-muted">
-              Message
+              {site.contact.messageLabel}
             </label>
             <textarea
               id="message"
@@ -70,7 +72,7 @@ function ContactPage() {
             disabled={isSubmitting}
             className="mt-2 w-full border border-border bg-surface px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-foreground/50 hover:bg-white/5 disabled:opacity-50"
           >
-            {isSubmitting ? 'Sending...' : 'Send message'}
+            {isSubmitting ? site.contact.sendingLabel : site.contact.submitLabel}
           </button>
         </Form>
       )}
@@ -89,7 +91,7 @@ export async function action({ request }) {
   };
 
   if (!messageData.name || !messageData.email || !messageData.message) {
-    return { message: 'Please fill in all fields.' };
+    return { message: site.contact.requiredMessage };
   }
 
   try {
@@ -108,9 +110,9 @@ export async function action({ request }) {
 
     return {
       ok: true,
-      message: 'Thanks for reaching out! I will get back to you shortly',
+      message: site.contact.successMessage,
     };
   } catch {
-    return { message: 'could not send your message :( please try again.' };
+    return { message: site.contact.errorMessage };
   }
 }

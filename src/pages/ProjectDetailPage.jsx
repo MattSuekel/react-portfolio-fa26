@@ -1,5 +1,7 @@
 import { Link, useLoaderData } from 'react-router-dom';
 
+import { site } from '../content/site';
+
 export default function ProjectDetailPage() {
   const { project, nextProject } = useLoaderData();
   const gallery = project.gallery || [];
@@ -19,12 +21,12 @@ export default function ProjectDetailPage() {
 
           <dl className="flex shrink-0 gap-8 font-sans text-sm">
             <div className="space-y-1">
-              <dt className="text-xs text-muted">Year</dt>
+              <dt className="text-xs text-muted">{site.project.yearLabel}</dt>
               <dd className="font-medium text-foreground">{project.year}</dd>
             </div>
 
             <div className="space-y-1">
-              <dt className="text-xs text-muted">Type</dt>
+              <dt className="text-xs text-muted">{site.project.typeLabel}</dt>
               <dd className="font-medium text-foreground">{project.type}</dd>
             </div>
           </dl>
@@ -44,7 +46,7 @@ export default function ProjectDetailPage() {
       {project.details && (
         <section className="max-w-2xl space-y-3 pt-2">
           <h2 className="text-xl font-semibold text-foreground">
-            About the project
+            {site.project.aboutHeading}
           </h2>
           <p className="leading-relaxed whitespace-pre-line text-muted">
             {project.details}
@@ -55,9 +57,14 @@ export default function ProjectDetailPage() {
       {gallery.length > 0 && (
         <section className="space-y-5">
           <div className="flex items-center justify-between gap-4">
-            <h2 className="text-xl font-semibold text-foreground">Gallery</h2>
+            <h2 className="text-xl font-semibold text-foreground">
+              {site.project.galleryHeading}
+            </h2>
             <p className="font-sans text-xs text-muted">
-              {gallery.length} {gallery.length === 1 ? 'image' : 'images'}
+              {gallery.length}{' '}
+              {gallery.length === 1
+                ? site.project.imageLabel
+                : site.project.imagesLabel}
             </p>
           </div>
 
@@ -66,7 +73,7 @@ export default function ProjectDetailPage() {
               <img
                 key={`${image}-${index}`}
                 src={image}
-                alt={`${project.title} — image ${index + 1}`}
+                alt={`${project.title} — ${site.project.imageLabel} ${index + 1}`}
                 loading="lazy"
                 className="mb-5 w-full break-inside-avoid rounded-lg"
               />
@@ -81,7 +88,9 @@ export default function ProjectDetailPage() {
             to={`/projects/${nextProject.id}`}
             className="group inline-block space-y-3"
           >
-            <span className="block font-sans text-xs text-muted">Next project</span>
+            <span className="block font-sans text-xs text-muted">
+              {site.project.nextLabel}
+            </span>
             <p className="text-xl font-medium text-foreground transition-colors group-hover:text-accent">
               {nextProject.title}
             </p>
