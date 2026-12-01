@@ -36,7 +36,7 @@ function ContactPage() {
               type="text"
               required
               autoComplete="name"
-              className="h-10 w-full border-b border-border bg-transparent px-0 text-sm text-foreground transition-colors focus:border-foreground focus:outline-none"
+              className="h-10 w-full border-b border-border bg-transparent px-0 text-sm text-foreground transition-colors focus:border-foreground"
             />
           </div>
 
@@ -50,7 +50,7 @@ function ContactPage() {
               type="email"
               required
               autoComplete="email"
-              className="h-10 w-full border-b border-border bg-transparent px-0 text-sm text-foreground transition-colors focus:border-foreground focus:outline-none"
+              className="h-10 w-full border-b border-border bg-transparent px-0 text-sm text-foreground transition-colors focus:border-foreground"
             />
           </div>
 
@@ -63,7 +63,7 @@ function ContactPage() {
               name="message"
               rows={5}
               required
-              className="w-full resize-y border-b border-border bg-transparent py-2 text-sm text-foreground transition-colors focus:border-foreground focus:outline-none"
+              className="w-full resize-y border-b border-border bg-transparent py-2 text-sm text-foreground transition-colors focus:border-foreground"
             />
           </div>
 

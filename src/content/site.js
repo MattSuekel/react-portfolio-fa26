@@ -2,6 +2,7 @@ import portrait from '../assets/mecrop.jpg';
 
 export const site = {
   name: 'Matthew Suekel',
+  skipLinkLabel: 'Skip to content',
   description: 'Matthew Suekel’s portfolio',
   pageTitles: {
     '/': '',
@@ -23,7 +24,7 @@ export const site = {
     heading: 'Bio',
     paragraphs: [
       'Whether it’s a photograph or a book, I love seeing things come to life in the world of print. The same goes for the digital world, unfortunately, we spend way too much time staring at our rectangles of doom. So I like making that experience a bit more enjoyable.',
-      'Here lives a selection of my projects and writing. If things have not been updated in a while, I am probably out on the trail.',
+      'Here lives a selection of my projects and writing. If things have not been updated in a while, I am probably out on a bike or the trail.',
     ],
     projectsHeading: 'Projects',
     viewAllLabel: 'View all',
@@ -39,6 +40,7 @@ export const site = {
     defaultLinkText: 'live site',
     aboutHeading: 'About the project',
     galleryHeading: 'Gallery',
+    openImageLabel: 'Open image at full size in a new tab',
     imageLabel: 'image',
     imagesLabel: 'images',
     nextLabel: 'Next project',

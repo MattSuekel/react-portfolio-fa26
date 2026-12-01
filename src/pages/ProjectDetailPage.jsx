@@ -37,7 +37,7 @@ export default function ProjectDetailPage() {
                   <a
                     href={project.linkUrl}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="noopener"
                     className="underline underline-offset-4"
                   >
                     {project.linkText || site.project.defaultLinkText}
@@ -60,8 +60,12 @@ export default function ProjectDetailPage() {
       )}
 
       {project.details && (
-        <section className="max-w-2xl space-y-3 pt-2">
-          <h2 className="text-xl font-semibold text-foreground">
+        <section
+          tabIndex={0}
+          aria-labelledby="about-project"
+          className="max-w-2xl space-y-3 pt-2"
+        >
+          <h2 id="about-project" className="text-xl font-semibold text-foreground">
             {site.project.aboutHeading}
           </h2>
           <p className="leading-relaxed whitespace-pre-line text-muted">
@@ -71,9 +75,16 @@ export default function ProjectDetailPage() {
       )}
 
       {gallery.length > 0 && (
-        <section className="space-y-5">
+        <section
+          tabIndex={0}
+          aria-labelledby="project-gallery"
+          className="space-y-5"
+        >
           <div className="flex items-center justify-between gap-4">
-            <h2 className="text-xl font-semibold text-foreground">
+            <h2
+              id="project-gallery"
+              className="text-xl font-semibold text-foreground"
+            >
               {site.project.galleryHeading}
             </h2>
             <p className="font-sans text-xs text-muted">
@@ -86,13 +97,21 @@ export default function ProjectDetailPage() {
 
           <div className="columns-1 gap-5 sm:columns-2 md:columns-3">
             {gallery.map((image, index) => (
-              <img
+              <a
                 key={`${image}-${index}`}
-                src={image}
-                alt={`${project.title} — ${site.project.imageLabel} ${index + 1}`}
-                loading="lazy"
-                className="mb-5 w-full break-inside-avoid rounded-lg"
-              />
+                href={image}
+                target="_blank"
+                rel="noopener"
+                aria-label={`${project.title} — ${site.project.imageLabel} ${index + 1}: ${site.project.openImageLabel}`}
+                className="group mb-5 block break-inside-avoid rounded-lg"
+              >
+                <img
+                  src={image}
+                  alt={`${project.title} — ${site.project.imageLabel} ${index + 1}`}
+                  loading="lazy"
+                  className="w-full rounded-lg transition-opacity group-hover:opacity-80 group-focus-visible:opacity-80"
+                />
+              </a>
             ))}
           </div>
         </section>

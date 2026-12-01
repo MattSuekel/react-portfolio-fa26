@@ -45,7 +45,7 @@ export default function AuthPage() {
               type="email"
               required
               autoComplete="email"
-              className="h-10 w-full border-b border-border bg-transparent px-0 text-sm text-foreground transition-colors placeholder:text-muted focus:border-foreground focus:outline-none"
+              className="h-10 w-full border-b border-border bg-transparent px-0 text-sm text-foreground transition-colors placeholder:text-muted focus:border-foreground"
             />
           </div>
 
@@ -59,7 +59,7 @@ export default function AuthPage() {
               type="password"
               required
               minLength={6}
-              className="h-10 w-full border-b border-border bg-transparent px-0 text-sm text-foreground transition-colors placeholder:text-muted focus:border-foreground focus:outline-none"
+              className="h-10 w-full border-b border-border bg-transparent px-0 text-sm text-foreground transition-colors placeholder:text-muted focus:border-foreground"
             />
           </div>
 

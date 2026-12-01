@@ -29,4 +29,9 @@
   a:hover {
     @apply text-accent;
   }
+
+  :focus-visible {
+    outline: 2px solid var(--color-foreground);
+    outline-offset: 4px;
+  }
 }
