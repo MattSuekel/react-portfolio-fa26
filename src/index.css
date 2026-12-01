@@ -7,8 +7,9 @@
   --color-background: #1b1b1b;
   --color-surface: #242424;
   --color-foreground: #eae8e5;
-  --color-muted: #a3a3a3;
+  --color-muted: #adadad;
   --color-border: #383838;
+  --color-input-border: #777777;
   --color-accent: #ffffff;
   --spacing-picture: calc(100vh - 19rem);
 }

@@ -83,7 +83,7 @@ export default function ManageProjects() {
                 defaultValue={editingProject?.title || ''}
                 required
                 placeholder="project name"
-                className="h-10 w-full border-b border-border bg-transparent px-0 text-sm text-foreground transition-colors placeholder:text-muted/50 focus:border-foreground"
+                className="h-10 w-full border-b border-input-border bg-transparent px-0 text-sm text-foreground transition-colors placeholder:text-muted focus:border-foreground"
               />
             </div>
 
@@ -98,7 +98,7 @@ export default function ManageProjects() {
                 defaultValue={editingProject?.year || ''}
                 required
                 placeholder="year"
-                className="h-10 w-full border-b border-border bg-transparent px-0 text-sm text-foreground transition-colors placeholder:text-muted/50 focus:border-foreground"
+                className="h-10 w-full border-b border-input-border bg-transparent px-0 text-sm text-foreground transition-colors placeholder:text-muted focus:border-foreground"
               />
             </div>
           </div>
@@ -115,7 +115,7 @@ export default function ManageProjects() {
                 defaultValue={editingProject?.image || ''}
                 required
                 placeholder="image url"
-                className="h-10 w-full border-b border-border bg-transparent px-0 text-sm text-foreground transition-colors placeholder:text-muted/50 focus:border-foreground"
+                className="h-10 w-full border-b border-input-border bg-transparent px-0 text-sm text-foreground transition-colors placeholder:text-muted focus:border-foreground"
               />
             </div>
 
@@ -130,7 +130,7 @@ export default function ManageProjects() {
                 defaultValue={editingProject?.type || ''}
                 required
                 placeholder="personal"
-                className="h-10 w-full border-b border-border bg-transparent px-0 text-sm text-foreground transition-colors placeholder:text-muted/50 focus:border-foreground"
+                className="h-10 w-full border-b border-input-border bg-transparent px-0 text-sm text-foreground transition-colors placeholder:text-muted focus:border-foreground"
               />
             </div>
           </div>
@@ -147,7 +147,7 @@ export default function ManageProjects() {
                 pattern="https?://.+"
                 defaultValue={editingProject?.linkUrl || ''}
                 placeholder="https://example.com"
-                className="h-10 w-full border-b border-border bg-transparent px-0 text-sm text-foreground transition-colors placeholder:text-muted/50 focus:border-foreground"
+                className="h-10 w-full border-b border-input-border bg-transparent px-0 text-sm text-foreground transition-colors placeholder:text-muted focus:border-foreground"
               />
             </div>
 
@@ -161,7 +161,7 @@ export default function ManageProjects() {
                 type="text"
                 defaultValue={editingProject?.linkText || ''}
                 placeholder={site.project.defaultLinkText}
-                className="h-10 w-full border-b border-border bg-transparent px-0 text-sm text-foreground transition-colors placeholder:text-muted/50 focus:border-foreground"
+                className="h-10 w-full border-b border-input-border bg-transparent px-0 text-sm text-foreground transition-colors placeholder:text-muted focus:border-foreground"
               />
             </div>
           </div>
@@ -177,7 +177,7 @@ export default function ManageProjects() {
               defaultValue={editingProject?.description || ''}
               required
               placeholder="a short description"
-              className="h-10 w-full border-b border-border bg-transparent px-0 text-sm text-foreground transition-colors placeholder:text-muted/50 focus:border-foreground"
+              className="h-10 w-full border-b border-input-border bg-transparent px-0 text-sm text-foreground transition-colors placeholder:text-muted focus:border-foreground"
             />
           </div>
 
@@ -192,7 +192,7 @@ export default function ManageProjects() {
               defaultValue={editingProject?.details || ''}
               required
               placeholder="full project details"
-              className="w-full resize-y border-b border-border bg-transparent py-2 text-sm text-foreground transition-colors placeholder:text-muted/50 focus:border-foreground"
+              className="w-full resize-y border-b border-input-border bg-transparent py-2 text-sm text-foreground transition-colors placeholder:text-muted focus:border-foreground"
             />
           </div>
 
@@ -207,7 +207,7 @@ export default function ManageProjects() {
               defaultValue={(editingProject?.gallery || []).join('\n')}
               aria-describedby="gallery-help"
               placeholder="/images/photo-1.jpg"
-              className="w-full resize-y border-b border-border bg-transparent py-2 text-sm text-foreground transition-colors placeholder:text-muted/50 focus:border-foreground"
+              className="w-full resize-y border-b border-input-border bg-transparent py-2 text-sm text-foreground transition-colors placeholder:text-muted focus:border-foreground"
             />
             <p id="gallery-help" className="text-xs text-muted">
               image url per line
@@ -227,7 +227,7 @@ export default function ManageProjects() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="mt-2 w-full border border-border bg-surface px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-foreground/50 hover:bg-white/5 disabled:opacity-50"
+            className="mt-2 w-full border border-input-border bg-surface px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-foreground/50 hover:bg-white/5 disabled:opacity-50"
           >
             {isSubmitting
               ? 'Saving...'

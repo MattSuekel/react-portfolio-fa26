@@ -17,7 +17,9 @@ function Header() {
                 to={to}
                 className={({ isActive }) =>
                   `font-sans text-sm transition-colors ${
-                    isActive ? 'text-foreground' : 'text-muted hover:text-foreground'
+                    isActive
+                      ? 'text-foreground underline decoration-2 underline-offset-4'
+                      : 'text-muted hover:text-foreground'
                   }`
                 }
               >

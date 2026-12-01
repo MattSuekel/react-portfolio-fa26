@@ -45,7 +45,7 @@ export default function AuthPage() {
               type="email"
               required
               autoComplete="email"
-              className="h-10 w-full border-b border-border bg-transparent px-0 text-sm text-foreground transition-colors placeholder:text-muted focus:border-foreground"
+              className="h-10 w-full border-b border-input-border bg-transparent px-0 text-sm text-foreground transition-colors placeholder:text-muted focus:border-foreground"
             />
           </div>
 
@@ -59,14 +59,14 @@ export default function AuthPage() {
               type="password"
               required
               minLength={6}
-              className="h-10 w-full border-b border-border bg-transparent px-0 text-sm text-foreground transition-colors placeholder:text-muted focus:border-foreground"
+              className="h-10 w-full border-b border-input-border bg-transparent px-0 text-sm text-foreground transition-colors placeholder:text-muted focus:border-foreground"
             />
           </div>
 
           <button
             type="submit"
             disabled={isSubmitting}
-            className="mt-2 w-full border border-border bg-surface px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-foreground/50 hover:bg-white/5 disabled:opacity-50"
+            className="mt-2 w-full border border-input-border bg-surface px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-foreground/50 hover:bg-white/5 disabled:opacity-50"
           >
             {/* {isSubmitting ? 'Submitting...' : isLogin ? 'Log in' : 'Sign up'} */}
             {isSubmitting ? 'Submitting...' : 'Log In'}

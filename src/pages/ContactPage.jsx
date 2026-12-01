@@ -36,7 +36,7 @@ function ContactPage() {
               type="text"
               required
               autoComplete="name"
-              className="h-10 w-full border-b border-border bg-transparent px-0 text-sm text-foreground transition-colors focus:border-foreground"
+              className="h-10 w-full border-b border-input-border bg-transparent px-0 text-sm text-foreground transition-colors focus:border-foreground"
             />
           </div>
 
@@ -50,7 +50,7 @@ function ContactPage() {
               type="email"
               required
               autoComplete="email"
-              className="h-10 w-full border-b border-border bg-transparent px-0 text-sm text-foreground transition-colors focus:border-foreground"
+              className="h-10 w-full border-b border-input-border bg-transparent px-0 text-sm text-foreground transition-colors focus:border-foreground"
             />
           </div>
 
@@ -63,14 +63,14 @@ function ContactPage() {
               name="message"
               rows={5}
               required
-              className="w-full resize-y border-b border-border bg-transparent py-2 text-sm text-foreground transition-colors focus:border-foreground"
+              className="w-full resize-y border-b border-input-border bg-transparent py-2 text-sm text-foreground transition-colors focus:border-foreground"
             />
           </div>
 
           <button
             type="submit"
             disabled={isSubmitting}
-            className="mt-2 w-full border border-border bg-surface px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-foreground/50 hover:bg-white/5 disabled:opacity-50"
+            className="mt-2 w-full border border-input-border bg-surface px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-foreground/50 hover:bg-white/5 disabled:opacity-50"
           >
             {isSubmitting ? site.contact.sendingLabel : site.contact.submitLabel}
           </button>
