@@ -1,5 +1,16 @@
 # React Portfolio
 
+---
+## feedback adjustments 
+
+12/08/26 new todos
+
+- [] lightbox for gallery images
+- [] better alt text
+- [] hide login - not intended for users / other than me
+
+---
+
 todo:
 
 - [x] week 12 auth stuff
@@ -23,3 +34,5 @@ todo:
 - [x] add favicon and page titles
 - [x] add live link to project detail
 - [x] improve keyboard nav
+
+
